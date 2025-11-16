@@ -1,0 +1,49 @@
+### TEST REGISTER FARMER
+POST http://127.0.0.1:8000/register
+Content-Type: application/json
+
+{
+  "user_type": "เกษตรกร",
+  "prefix": "นาย",
+  "firstname": "สมหวัง",
+  "lastname": "ใจร้าย",
+  "id_number": "1234567890123",
+  "phone_number": "0999999999",
+  "email": "test@example.com",
+  "idcard_file": "id001.png",
+  "birthday": "1990-01-01",
+  "address": "ปัตตานี",
+
+  "durian_type": "หมอนทอง",
+  "durian_other": ""
+}
+
+POST http://127.0.0.1:8000/farmer/F001/survey/water
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0g
+
+------WebKitFormBoundary7MA4YWxkTrZu0g
+Content-Disposition: form-data; name="q1"
+
+น้ำฝน
+------WebKitFormBoundary7MA4YWxkTrZu0g
+Content-Disposition: form-data; name="q1Other"
+
+-
+------WebKitFormBoundary7MA4YWxkTrZu0g
+Content-Disposition: form-data; name="q2"
+
+ไม่เคยผ่านการบำบัด
+------WebKitFormBoundary7MA4YWxkTrZu0g
+Content-Disposition: form-data; name="q4"
+
+คลองหลังบ้าน
+------WebKitFormBoundary7MA4YWxkTrZu0g
+Content-Disposition: form-data; name="q3"; filename="naruto.jpg"
+Content-Type: image/jpeg
+
+< ใส่ binary ไฟล์เข้าไป >
+------WebKitFormBoundary7MA4YWxkTrZu0g--
+
+
+### 2) GET ดูข้อมูล Water survey ของ F001
+GET http://127.0.0.1:8000/farmer/F001/survey/water
